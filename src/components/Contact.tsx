@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, Instagram, Facebook } from "lucide-react";
+import { Mail, Phone, Instagram, Facebook, Sparkles, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -40,13 +40,24 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-background to-background" />
+      <div className="absolute top-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
+      
+      <div className="container relative z-10 mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16 animate-fade-in">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-3">Get in Touch</p>
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 backdrop-blur-sm rounded-full border border-accent/20 mb-4">
+              <Sparkles className="w-4 h-4 text-accent" />
+              <span className="text-sm font-semibold text-accent uppercase tracking-wide">Get in Touch</span>
+            </div>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Let's Discuss Your Project
+              Let's Discuss Your{" "}
+              <span className="bg-gradient-to-r from-accent via-primary to-secondary bg-clip-text text-transparent">
+                Project
+              </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Ready to take your advertising campaigns to the next level? Let's talk about how I can help your business grow.
@@ -64,10 +75,10 @@ const Contact = () => {
                 <div className="space-y-6">
                   <a 
                     href="mailto:darshanabujade26@gmail.com"
-                    className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:shadow-soft transition-all group"
+                    className="flex items-center gap-4 p-5 bg-card/80 backdrop-blur-sm rounded-2xl border border-primary/20 hover:border-primary/40 hover:shadow-glow transition-all group"
                   >
-                    <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Mail className="h-6 w-6 text-primary" />
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all">
+                      <Mail className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground mb-1">Email</p>
@@ -77,10 +88,10 @@ const Contact = () => {
 
                   <a 
                     href="tel:+917338474615"
-                    className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:shadow-soft transition-all group"
+                    className="flex items-center gap-4 p-5 bg-card/80 backdrop-blur-sm rounded-2xl border border-secondary/20 hover:border-secondary/40 hover:shadow-glow transition-all group"
                   >
-                    <div className="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Phone className="h-6 w-6 text-secondary" />
+                    <div className="w-12 h-12 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all">
+                      <Phone className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground mb-1">Phone</p>
@@ -99,17 +110,17 @@ const Contact = () => {
                     href="https://instagram.com/darshana.x.optiscale"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center hover:bg-primary/30 transition-colors"
+                    className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center hover:scale-110 hover:rotate-3 hover:shadow-glow transition-all"
                   >
-                    <Instagram className="h-6 w-6 text-primary" />
+                    <Instagram className="h-6 w-6 text-foreground" />
                   </a>
                   <a 
                     href="https://facebook.com/darshana.x.optiscale"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center hover:bg-secondary/30 transition-colors"
+                    className="w-12 h-12 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center hover:scale-110 hover:rotate-3 hover:shadow-glow transition-all"
                   >
-                    <Facebook className="h-6 w-6 text-secondary" />
+                    <Facebook className="h-6 w-6 text-foreground" />
                   </a>
                 </div>
               </div>
@@ -124,7 +135,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="h-12 bg-card border-border"
+                  className="h-14 bg-card/80 backdrop-blur-sm border-primary/20 focus:border-primary/40 rounded-xl transition-all"
                 />
               </div>
               <div>
@@ -135,7 +146,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="h-12 bg-card border-border"
+                  className="h-14 bg-card/80 backdrop-blur-sm border-primary/20 focus:border-primary/40 rounded-xl transition-all"
                 />
               </div>
               <div>
@@ -146,15 +157,18 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="bg-card border-border resize-none"
+                  className="bg-card/80 backdrop-blur-sm border-primary/20 focus:border-primary/40 rounded-xl resize-none transition-all"
                 />
               </div>
               <Button 
                 type="submit"
                 size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-foreground font-semibold shadow-elegant hover:shadow-lg transition-all"
+                className="group w-full bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105 h-14"
               >
-                Send Message
+                <span className="flex items-center">
+                  Send Message
+                  <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Button>
             </form>
           </div>

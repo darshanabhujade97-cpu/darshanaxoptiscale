@@ -1,4 +1,4 @@
-import { TrendingUp, Users, DollarSign, FileText } from "lucide-react";
+import { TrendingUp, Users, DollarSign, FileText, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
@@ -51,12 +51,22 @@ const projects = [
 
 const Portfolio = () => {
   return (
-    <section id="portfolio" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="portfolio" className="py-24 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/30 to-background" />
+      <div className="absolute bottom-20 left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
+      
+      <div className="container relative z-10 mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-3">Portfolio</p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary/10 backdrop-blur-sm rounded-full border border-secondary/20 mb-4">
+            <Sparkles className="w-4 h-4 text-secondary" />
+            <span className="text-sm font-semibold text-secondary uppercase tracking-wide">Portfolio</span>
+          </div>
           <h2 className="font-display text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Results That Speak for Themselves
+            Results That{" "}
+            <span className="bg-gradient-to-r from-secondary via-accent to-primary bg-clip-text text-transparent">
+              Speak for Themselves
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Real campaigns, real results — case studies showcasing data-driven success
@@ -67,13 +77,14 @@ const Portfolio = () => {
           {projects.map((project, index) => (
             <div 
               key={index}
-              className="bg-card rounded-2xl shadow-soft border border-border overflow-hidden hover:shadow-elegant transition-all duration-300 animate-fade-in"
+              className="group bg-card/80 backdrop-blur-sm rounded-3xl shadow-soft border border-primary/20 hover:border-primary/40 overflow-hidden hover:shadow-glow transition-all duration-300 animate-fade-in"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="p-8">
-                <div className="flex items-start justify-between mb-6">
+              <div className="p-8 relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative flex items-start justify-between mb-6">
                   <div>
-                    <span className="inline-block px-4 py-1 bg-primary/20 text-primary rounded-full text-xs font-semibold uppercase tracking-wide mb-3">
+                    <span className="inline-block px-4 py-1.5 bg-gradient-to-r from-primary/30 to-secondary/30 text-foreground rounded-full text-xs font-bold uppercase tracking-wide mb-3 border border-primary/30">
                       {project.category}
                     </span>
                     <h3 className="font-display text-2xl lg:text-3xl font-bold text-foreground mb-3">
@@ -86,11 +97,11 @@ const Portfolio = () => {
                 </div>
 
                 {/* Metrics */}
-                <div className="grid grid-cols-3 gap-6 mb-8 py-8 border-y border-border">
+                <div className="relative grid grid-cols-3 gap-6 mb-8 py-8 border-y border-primary/20">
                   {project.metrics.map((metric, idx) => (
-                    <div key={idx} className="text-center">
-                      <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mx-auto mb-3">
-                        <metric.icon className="h-6 w-6 text-primary" />
+                    <div key={idx} className="text-center group/metric">
+                      <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center mx-auto mb-3 group-hover/metric:scale-110 transition-transform">
+                        <metric.icon className="h-6 w-6 text-foreground" />
                       </div>
                       <p className="text-3xl font-bold text-foreground mb-1">{metric.value}</p>
                       <p className="text-sm text-muted-foreground">{metric.label}</p>
@@ -99,18 +110,17 @@ const Portfolio = () => {
                 </div>
 
                 {/* Highlights */}
-                <div className="space-y-3 mb-6">
+                <div className="relative space-y-3 mb-6">
                   {project.highlights.map((highlight, idx) => (
-                    <div key={idx} className="flex items-start">
-                      <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                    <div key={idx} className="flex items-start group/highlight">
+                      <span className="inline-block w-2 h-2 bg-gradient-to-br from-primary to-secondary rounded-full mt-1.5 mr-3 flex-shrink-0 group-hover/highlight:scale-125 transition-transform" />
                       <span className="text-foreground/80">{highlight}</span>
                     </div>
                   ))}
                 </div>
 
                 <Button 
-                  variant="outline"
-                  className="border-2 border-primary text-foreground font-semibold hover:bg-primary/10"
+                  className="relative bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105"
                 >
                   <FileText className="mr-2 h-4 w-4" />
                   View Full Case Study

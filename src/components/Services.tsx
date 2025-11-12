@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Facebook, Search, FileSearch } from "lucide-react";
+import { Facebook, Search, FileSearch, Sparkles } from "lucide-react";
 
 const services = [
   {
@@ -43,12 +43,22 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-24 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="services" className="py-24 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-background to-muted/20" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+      
+      <div className="container relative z-10 mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-3">Services</p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 backdrop-blur-sm rounded-full border border-primary/20 mb-4">
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-semibold text-primary uppercase tracking-wide">Services</span>
+          </div>
           <h2 className="font-display text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            How I Can Help Your Business
+            How I Can Help Your{" "}
+            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              Business
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Specialized services designed to drive quality leads and maximize your advertising ROI
@@ -59,10 +69,13 @@ const Services = () => {
           {services.map((service, index) => (
             <div 
               key={index}
-              className="bg-card p-8 rounded-2xl shadow-soft border border-border hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 animate-fade-in group"
+              className="group bg-card/80 backdrop-blur-sm p-8 rounded-3xl shadow-soft border border-primary/20 hover:border-primary/40 hover:shadow-glow transition-all duration-300 hover:-translate-y-3 animate-fade-in relative overflow-hidden"
               style={{ animationDelay: `${index * 0.15}s` }}
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              {/* Gradient overlay on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+              
+              <div className="relative w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-soft">
                 <service.icon className="h-8 w-8 text-foreground" />
               </div>
               
@@ -85,8 +98,7 @@ const Services = () => {
 
               <Button 
                 onClick={scrollToContact}
-                variant="outline"
-                className="w-full border-2 border-primary text-foreground font-semibold hover:bg-primary/10"
+                className="w-full bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105"
               >
                 Get a Free Audit
               </Button>
