@@ -127,6 +127,33 @@ export default {
           "50%": {
             transform: "translateY(-10px)"
           }
+        },
+        "float-slow": {
+          "0%, 100%": {
+            transform: "translateY(0px) rotate(0deg)"
+          },
+          "50%": {
+            transform: "translateY(-20px) rotate(5deg)"
+          }
+        },
+        "shimmer": {
+          "0%": {
+            backgroundPosition: "-200% 0"
+          },
+          "100%": {
+            backgroundPosition: "200% 0"
+          }
+        },
+        "blob": {
+          "0%, 100%": {
+            transform: "translate(0, 0) scale(1)"
+          },
+          "33%": {
+            transform: "translate(30px, -50px) scale(1.1)"
+          },
+          "66%": {
+            transform: "translate(-20px, 20px) scale(0.9)"
+          }
         }
       },
       animation: {
@@ -137,6 +164,9 @@ export default {
         "fade-in-right": "fade-in-right 0.6s ease-out",
         "scale-in": "scale-in 0.4s ease-out",
         "float": "float 3s ease-in-out infinite",
+        "float-slow": "float-slow 6s ease-in-out infinite",
+        "shimmer": "shimmer 3s linear infinite",
+        "blob": "blob 7s ease-in-out infinite",
       },
       fontFamily: {
         'display': ['Playfair Display', 'serif'],
