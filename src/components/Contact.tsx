@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, Instagram, Facebook, Sparkles, Send } from "lucide-react";
+import { Mail, Phone, Instagram, Facebook, Sparkles, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,25 +12,46 @@ const Contact = () => {
     email: "",
     message: ""
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     
-    // Create mailto link
-    const mailtoLink = `mailto:darshanabujade26@gmail.com?subject=Project Inquiry from ${formData.name}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    
-    window.location.href = mailtoLink;
-    
-    toast({
-      title: "Opening email client...",
-      description: "Your message will be sent via your default email application.",
-    });
-    
-    // Reset form
-    setFormData({ name: "", email: "", message: "" });
+    try {
+      // Initialize EmailJS with public key
+      emailjs.init("QQIS44hah2aJVxD8j");
+      
+      // Send email using EmailJS
+      await emailjs.send(
+        "service_ftjv7el", // Service ID
+        "template_93b6z5l", // Template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+          to_email: "darshanabujade26@gmail.com"
+        }
+      );
+      
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+      
+      // Reset form
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("Failed to send email:", error);
+      toast({
+        title: "Failed to send message",
+        description: "Please try again or contact me directly via email or phone.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -163,11 +185,21 @@ const Contact = () => {
               <Button 
                 type="submit"
                 size="lg"
-                className="group w-full bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105 h-14"
+                disabled={isSubmitting}
+                className="group w-full bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105 h-14 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span className="flex items-center">
-                  Send Message
-                  <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  {isSubmitting ? (
+                    <>
+                      Sending...
+                      <Loader2 className="ml-2 h-5 w-5 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
                 </span>
               </Button>
             </form>
