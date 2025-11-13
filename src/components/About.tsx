@@ -1,8 +1,6 @@
 import { GraduationCap, Award, Heart, Sparkles } from "lucide-react";
-
 const About = () => {
-  return (
-    <section id="about" className="py-24 relative overflow-hidden">
+  return <section id="about" className="py-24 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/20 to-background" />
       <div className="absolute top-20 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
@@ -27,13 +25,12 @@ const About = () => {
             {/* Bio */}
             <div className="animate-fade-in space-y-6 bg-card/50 backdrop-blur-sm p-8 rounded-3xl border border-primary/10">
               <p className="text-lg text-foreground/80 leading-relaxed">
-                I'm <span className="font-bold text-foreground bg-gradient-to-r from-primary/20 to-secondary/20 px-2 py-1 rounded">Darshana Bhujade</span> — a certified performance 
+                I'm Darshana Bhujade, a certified performance marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. <span className="font-bold text-foreground bg-gradient-to-r from-primary/20 to-secondary/20 px-2 py-1 rounded">Darshana Bhujade</span> — a certified performance 
                 marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their 
                 revenue through data-backed advertising strategies.
               </p>
               <p className="text-lg text-foreground/80 leading-relaxed">
-                My passion lies in optimizing campaigns, reducing cost-per-lead, and crafting high-performing ad 
-                creatives that drive real business growth. I love turning insights into action — making every click count.
+                My passion lies in optimizing campaigns, reducing cost-per-lead, and crafting high-performing ad creatives that drive real business growth. I love turning insights into action, making every click count.
               </p>
             </div>
 
@@ -98,8 +95,6 @@ const About = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default About;
