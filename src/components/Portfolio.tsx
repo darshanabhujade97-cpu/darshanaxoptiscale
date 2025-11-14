@@ -1,11 +1,14 @@
-import { TrendingUp, Users, DollarSign, FileText, Sparkles } from "lucide-react";
+import { TrendingUp, Users, DollarSign, FileText, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useState } from "react";
 
 const projects = [
   {
     name: "Baby Live Advice",
     category: "Google Ads Optimization",
     description: "Comprehensive Google Ads campaign optimization focusing on conversion rate improvement and cost efficiency.",
+    pdfUrl: "/case-studies/baby-live-advice.pdf", // Upload your PDF to public folder
     metrics: [
       { label: "Conversions", value: "215+", icon: TrendingUp },
       { label: "CTR", value: "5.40%", icon: Users },
@@ -21,6 +24,7 @@ const projects = [
     name: "Lawson Legal Services",
     category: "Google Ads Optimization",
     description: "Strategic campaign restructuring and optimization to maximize lead quality while minimizing wasted ad spend.",
+    pdfUrl: "/case-studies/lawson-legal-services.pdf", // Upload your PDF to public folder
     metrics: [
       { label: "CTR", value: "7.36%", icon: TrendingUp },
       { label: "Quality Score", value: "100%", icon: Users },
@@ -36,6 +40,7 @@ const projects = [
     name: "TechnoDigital",
     category: "Google Ads Audit & Optimization",
     description: "Complete account audit and optimization resulting in significant improvement in lead volume and quality.",
+    pdfUrl: "/case-studies/technodigital.pdf", // Upload your PDF to public folder
     metrics: [
       { label: "Impressions", value: "49.2K", icon: TrendingUp },
       { label: "Conversions", value: "202", icon: Users },
@@ -50,6 +55,8 @@ const projects = [
 ];
 
 const Portfolio = () => {
+  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+
   return (
     <section id="portfolio" className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -120,6 +127,7 @@ const Portfolio = () => {
                 </div>
 
                 <Button 
+                  onClick={() => setSelectedProject(project)}
                   className="relative bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105"
                 >
                   <FileText className="mr-2 h-4 w-4" />
@@ -129,6 +137,34 @@ const Portfolio = () => {
             </div>
           ))}
         </div>
+
+        {/* PDF Viewer Dialog */}
+        <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
+          <DialogContent className="max-w-6xl h-[90vh] p-0 gap-0">
+            <DialogHeader className="px-6 py-4 border-b border-border">
+              <DialogTitle className="text-2xl font-display flex items-center justify-between">
+                <span>{selectedProject?.name}</span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setSelectedProject(null)}
+                  className="h-8 w-8"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </DialogTitle>
+            </DialogHeader>
+            <div className="flex-1 w-full h-full overflow-hidden">
+              {selectedProject && (
+                <iframe
+                  src={selectedProject.pdfUrl}
+                  className="w-full h-full border-0"
+                  title={`${selectedProject.name} Case Study`}
+                />
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   );
