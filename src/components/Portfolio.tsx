@@ -123,7 +123,15 @@ const Portfolio = () => {
                 </div>
 
                 <Button 
-                  onClick={() => window.open(project.pdfUrl, '_blank')}
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = project.pdfUrl;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
                   className="relative bg-gradient-to-r from-primary to-secondary hover:shadow-glow text-foreground font-semibold transition-all hover:scale-105"
                 >
                   <FileText className="mr-2 h-4 w-4" />
