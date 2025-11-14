@@ -25,7 +25,7 @@ const About = () => {
             {/* Bio */}
             <div className="animate-fade-in space-y-6 bg-card/50 backdrop-blur-sm p-8 rounded-3xl border border-primary/10">
               <p className="text-lg text-foreground/80 leading-relaxed">
-                I'm Darshana Bhujade, a certified performance marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. <span className="font-bold text-foreground bg-gradient-to-r from-primary/20 to-secondary/20 px-2 py-1 rounded">Darshana Bhujade</span> — a certified performance 
+                I'm Darshana Bhujade, a certified performance marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. Darshana Bhujade,a certified performance marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. <span className="font-bold text-foreground bg-gradient-to-r from-primary/20 to-secondary/20 px-2 py-1 rounded">Darshana Bhujade</span> — a certified performance 
                 marketer specializing in Meta and Google Ads. I help businesses generate quality leads and scale their 
                 revenue through data-backed advertising strategies.
               </p>

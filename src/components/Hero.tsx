@@ -76,7 +76,7 @@ const Hero = () => {
             </div>
             
             <p className="text-lg lg:text-xl text-foreground/70 leading-relaxed max-w-xl">
-              I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. Turning insights into action, making every click count. 
+              I help businesses generate quality leads and scale their revenue through data-backed advertising strategies. Turning insights into action, making every click count. data-backed advertising strategies. Turning insights into action, making every click count. 
               <span className="text-foreground font-semibold"> data-backed advertising strategies</span>. 
               Turning insights into action — making every click count.
             </p>
